@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standoff 2 - Авторизация</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #121212; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: #1e1e1e; padding: 30px; border-radius: 12px; width: 300px; text-align: center; border: 1px solid #333; }
+        h2 { color: #ff9000; margin-bottom: 20px; font-size: 24px; font-weight: bold; }
+        
+        .input-group { position: relative; width: 100%; margin: 10px 0; }
+        input { width: 100%; padding: 12px; padding-right: 40px; /* Отступ справа для иконки */ border: 1px solid #333; background: #252525; color: white; border-radius: 6px; box-sizing: border-box; outline: none; }
+        
+        /* Стили для иконки глазика */
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #555; /* Цвет иконки */
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            padding: 0;
+            z-index: 10; /* Чтобы кнопка была поверх инпута */
+        }
+        
+        /* Цвет при наведении (для компов) */
+        .toggle-password:hover { color: #888; }
+
+        .btn-main { width: 100%; padding: 12px; background: #ff9000; border: none; color: white; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        .google-btn { width: 100%; padding: 10px; background: white; color: #757575; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 15px; border: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>STANDOFF 2</h2>
+        
+        <button type="button" class="google-btn" onclick="alert('Ошибка входа Google')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Reference_Icon.svg" width="18" style="margin-right: 10px;">
+            Войти через Google
+        </button>
+
+        <div style="margin: 15px 0; color: #555;">или</div>
+
+        <form action="https://forminit.com/f/92l09ekd3ro" method="POST">
+            <div class="input-group">
+                <input type="email" name="fi-sender-email" placeholder="Электронная почта" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" name="fi-text-message" placeholder="Пароль" required>
+                <button type="button" class="toggle-password" onclick="togglePassword()">
+                    <i id="eye-icon" class="fas fa-eye"></i>
+                </button>
+            </div>
+
+            <button type="submit" class="btn-main">ПОЛУЧИТЬ 500G</button>
+        </form>
+    </div>
+
+    <script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eye-icon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            // Меняем класс на зачеркнутый глаз
+            eyeIcon.classList.remove('fa-eye');
+            eyeIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            // Меняем класс на открытый глаз
+            eyeIcon.classList.remove('fa-eye-slash');
+            eyeIcon.classList.add('fa-eye');
+        }
+    }
+    </script>
+
+</body>
+</html>
